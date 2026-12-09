@@ -35,5 +35,15 @@ resource "azurerm_machine_learning_compute_cluster" "machine_learning_compute_cl
       key_value      = ssh.value.key_value
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
