@@ -71,7 +71,7 @@ EOT
         can(regex("^[a-zA-Z][a-zA-Z0-9-]{1,30}[a-zA-Z0-9]$", v.name))
       )
     ])
-    error_message = "[from validate.ComputeClusterName: must match ^[a-zA-Z][a-zA-Z0-9-]{1,30}[a-zA-Z0-9]$]"
+    error_message = "must be between 3 and 32 characters, may only include alphanumeric characters and '-' and must start with a letter, end with a letter or digit"
   }
   validation {
     condition = alltrue([
@@ -113,6 +113,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
